@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/claim-implicit-benchmark-result-v1.schema.json",
+  "title": "Paired claim-implicit operator utility evaluation result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "scientific_validation",
+    "automatic_adjudication",
+    "scope_notice",
+    "benchmark",
+    "metrics",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "type": {
+      "const": "claim_contract.claim_implicit_benchmark_result"
+    },
+    "scientific_validation": {
+      "const": false
+    },
+    "automatic_adjudication": {
+      "const": false
+    },
+    "scope_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cases_sha256",
+        "protocol_sha256",
+        "baseline_sha256",
+        "skill_sha256",
+        "output_contract_sha256",
+        "reference_proposals_sha256",
+        "gold_sha256",
+        "runs_sha256",
+        "annotations_sha256",
+        "case_count",
+        "model_family_count"
+      ],
+      "properties": {
+        "cases_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "protocol_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "skill_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "output_contract_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reference_proposals_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "gold_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runs_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "annotations_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "case_count": {
+          "const": 24
+        },
+        "model_family_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pooled",
+        "families"
+      ],
+      "properties": {
+        "pooled": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strong_baseline",
+            "claim_implicit_skill"
+          ],
+          "properties": {
+            "strong_baseline": {
+              "$ref": "#/$defs/metric"
+            },
+            "claim_implicit_skill": {
+              "$ref": "#/$defs/metric"
+            }
+          }
+        },
+        "families": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model_id",
+              "arms"
+            ],
+            "properties": {
+              "model_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arms": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "strong_baseline",
+                  "claim_implicit_skill"
+                ],
+                "properties": {
+                  "strong_baseline": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "claim_implicit_skill": {
+                    "$ref": "#/$defs/metric"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 48,
+      "items": {
+        "$ref": "#/$defs/caseRow"
+      }
+    }
+  },
+  "$defs": {
+    "rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "case_count",
+        "reference_count",
+        "candidate_count",
+        "matched_unique_reference_count",
+        "precision",
+        "recall",
+        "f1",
+        "unsupported_count",
+        "unsupported_rate",
+        "actionable_count",
+        "actionable_rate",
+        "duplicate_count",
+        "duplicate_rate",
+        "zero_reference_case_count",
+        "correct_abstention_count",
+        "correct_abstention_rate"
+      ],
+      "properties": {
+        "case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matched_unique_reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "precision": {
+          "$ref": "#/$defs/rate"
+        },
+        "recall": {
+          "$ref": "#/$defs/rate"
+        },
+        "f1": {
+          "$ref": "#/$defs/rate"
+        },
+        "unsupported_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "actionable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actionable_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "duplicate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "zero_reference_case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_abstention_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_abstention_rate": {
+          "$ref": "#/$defs/rate"
+        }
+      },
+      "additionalProperties": false
+    },
+    "caseRow": {
+      "type": "object",
+      "required": [
+        "model_family",
+        "case_id",
+        "case_family",
+        "arm",
+        "reference_count",
+        "generated",
+        "tp",
+        "fp",
+        "fn",
+        "supported",
+        "actionable",
+        "duplicate",
+        "candidates"
+      ],
+      "properties": {
+        "model_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_family": {
+          "enum": [
+            "warrant",
+            "decision_bridge",
+            "scope_transfer",
+            "abstain"
+          ]
+        },
+        "arm": {
+          "enum": [
+            "strong_baseline",
+            "claim_implicit_skill"
+          ]
+        },
+        "reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "tp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actionable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate_id",
+              "matched_reference_id",
+              "supported",
+              "actionable",
+              "duplicate_of",
+              "counts_as_true_positive"
+            ],
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "pattern": "^IC-0[1-5]$"
+              },
+              "matched_reference_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "supported": {
+                "type": "boolean"
+              },
+              "actionable": {
+                "type": "boolean"
+              },
+              "duplicate_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "counts_as_true_positive": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
