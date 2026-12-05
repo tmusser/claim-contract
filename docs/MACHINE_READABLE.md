@@ -1,6 +1,6 @@
 # Machine-readable interoperability
 
-`claim-contract validate ... --json` emits exactly one JSON validation document to stdout. `claim-contract trace ... --json` emits exactly one JSON rule-trace document. `claim-contract receipts inspect ... --json` emits exactly one JSON evidence-receipt-inspection document. `claim-contract profile show ... --json` emits exactly one JSON profile-manifest document. `claim-contract handoff chart ...` emits exactly one JSON chart-handoff document. Successful `claim-contract ledger list/show ... --json` commands emit exactly one JSON ledger-inspection document.
+`claim-contract validate ... --json` emits exactly one JSON validation document to stdout. `claim-contract trace ... --json` emits exactly one JSON rule-trace document. `claim-contract receipts inspect ... --json` emits exactly one JSON evidence-receipt-inspection document. `claim-contract profile show ... --json` emits exactly one JSON profile-manifest document. `claim-contract handoff chart ...` emits exactly one JSON chart-handoff document. Successful `claim-contract ledger list/show ... --json` commands emit exactly one JSON ledger-inspection document. `claim-contract assumptions list/show/verify ... --json` emits one bound assumptions-inspection document or structured input-error envelope.
 
 The output is designed for agents, CI jobs, and other tools, but machine readability must not erase the interpretation boundary. Validation reports, rule traces, evidence-receipt inspections, input-error envelopes, profile manifests, and chart handoffs preserve `scientific_validation: false`, an explicit scope notice, and a non-empty `not_evaluated` list where defined by the schema. Ledger inspections preserve the source ledger scope notice plus an explicit `automatic_adjudication: false` / `mutates_ledger: false` boundary.
 
@@ -15,12 +15,17 @@ The following versioned output document types are defined here:
 | `claim_contract.report` | [`schemas/report-v1.schema.json`](../schemas/report-v1.schema.json) | A completed validation with a `READY`, `REVIEW`, or `BLOCK` verdict. |
 | `claim_contract.rule_trace` | [`schemas/rule-trace-v1.schema.json`](../schemas/rule-trace-v1.schema.json) | Deterministic per-rule applicability and outcome inspection for one validation path. |
 | `claim_contract.evidence_receipt_inspection` | [`schemas/evidence-receipt-inspection-v1.schema.json`](../schemas/evidence-receipt-inspection-v1.schema.json) | Contract-bound receipt coverage plus pinned repository-ref integrity. |
+| `claim_contract.assumptions_inspection` | [`schemas/assumptions-inspection-v1.schema.json`](../schemas/assumptions-inspection-v1.schema.json) | Read-only recorded assumptions and explicit contract/profile-manifest binding checks. |
 | `claim_contract.error` | [`schemas/error-v1.schema.json`](../schemas/error-v1.schema.json) | A contract that could not be loaded or validated as input. |
 | `claim_contract.profile_manifest` | [`schemas/profile-manifest-v1.schema.json`](../schemas/profile-manifest-v1.schema.json) | Versioned rule metadata for a validation profile. |
 | `claim_contract.chart_handoff` | [`schemas/chart-handoff-v1.schema.json`](../schemas/chart-handoff-v1.schema.json) | Strict bounded claim context for downstream chart work. |
 | `claim_contract.ledger_inspection` | [`schemas/ledger-inspection-v1.schema.json`](../schemas/ledger-inspection-v1.schema.json) | Read-only recorded claim-ledger state for `list` / `show` inspection. |
 
 All currently use `schema_version: "1.0"`, but each schema family evolves independently.
+
+## Assumptions inspection envelope
+
+The `claim_contract.assumptions_inspection` document carries the recorded source card fields, total and filtered state counts, and a `binding` object with `status`, `profile_source`, six exact field comparisons (`saved`, `current`, `status`), and `mismatches`. A list/show inspection exits `0` when readable even if the result says `MISMATCH`; `assumptions verify` exits `1` on any mismatch and omits card details. All forms carry `scientific_validation: false`, `automatic_adjudication: false`, `mutates_contract: false`, and `changes_validation_verdict: false`. Input errors exit `2` with a structured `error` envelope. This does not fetch referenced evidence or change recorded review state. See [assumptions inspection](ASSUMPTIONS_INSPECTION.md).
 
 ## Report envelope
 
