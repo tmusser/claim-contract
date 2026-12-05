@@ -12,6 +12,7 @@
 
 ### Added
 
+- Frozen 24-case `claim-implicit` operator-utility benchmark with strong prompting baseline, six abstention cases, author-proposed reference targets explicitly awaiting independent adjudication, human-label rubric, and deterministic case-level scoring for precision, recall, unsupported candidates, duplication and actionable checks. No empirical model results are included.
 - `claim-contract packet audit` for caller-retained structured task/inventory reconciliation, per-contract focus and question records, missing/blocked/unrequested work diagnostics, and supporting-artifact presence without analytical adjudication.
 - `claim-contract packet manifest create|verify` for portable, byte-bound review packet inventories and declared contract/report identities, with optional caller-pinned manifest digest and no validator rerun during destination verification.
 - `claim-contract packet verify` checks a strict operator-facing validation summary against unchanged returned contracts and captured validator reports, including exact claim wording, verdict, complete findings, matching report paths, duplicate/omitted artifacts, and deterministic report drift; output retains non-scientific-validation boundaries.

@@ -209,7 +209,7 @@ When using it:
 - never write a candidate into a ledger, DAG, graph, assumptions ledger, or contract without explicit adoption and that artifact's normal process;
 - do not treat zero retained candidates as evidence that an analysis passed review or as a `READY` verdict.
 
-See [the onboarding example](skills/claim-implicit/EXAMPLE.md). This does not change `minimum-v0.1` behavior.
+See [the onboarding example](skills/claim-implicit/EXAMPLE.md). The [operator-utility benchmark](benchmarks/claim-implicit/README.md) is a *pre-run evaluation freeze*: its example reference targets are author proposals, not independent labels. Preserve their separation from independently adjudicated gold, agent outputs, and manually reviewed matches; do not claim a performance advantage without observed evidence. This does not change `minimum-v0.1` behavior.
 
 ## Packet link boundary
 

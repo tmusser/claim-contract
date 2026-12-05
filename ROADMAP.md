@@ -9,6 +9,7 @@ This roadmap records possible directions, not promises or release commitments.
 - Stabilize `minimum-v0.1` rule semantics and output fields.
 - Score the frozen CCL-002 `minimum-v0.1` benchmark only after its freeze revision is merged, retaining case-level outputs for independent adjudication.
 - Run the frozen CCL-001 paired agent-summary evaluation only after its case set, instruction, and annotation rubric are merged; retain raw outputs and human annotations for at least two model families before independently applying the ledger judge contract.
+- Independently adjudicate the frozen 24-case `claim-implicit` reference proposals *before* paired agent runs; retain raw outputs, manual candidate annotations and case-level errors. No empirical performance claim follows from the freeze alone.
 - Expand adversarial coverage only when a recurring misuse or blind spot is observed.
 - Document rule false positives and known blind spots as they are discovered.
 
@@ -30,6 +31,7 @@ This roadmap records possible directions, not promises or release commitments.
 - Added semantic parsed-contract diff inspection with explicit field changes and verdict transitions without automatic interpretation.
 - Froze a 50-case, independently labeled `minimum-v0.1` benchmark for CCL-002 with a written rubric and a scorer that binds future results to the exact corpus, labels, and profile-manifest identity.
 - Froze a 30-case paired agent-summary evaluation for CCL-001 comparing bare verdict + claim text against the full report envelope, with a predeclared human annotation rubric and a scorer that computes judge-relevant rates without adjudicating the ledger claim.
+- Added a 24-case, synthetically authored `claim-implicit` utility evaluation freeze across warrants, decision bridges, scope transfer and abstention, with a strong baseline arm, provisional human-review targets, and a deterministic scored-output harness; no independent adjudication or real model results are included.
 - Published a versioned assumptions-ledger sidecar schema with typed assumption cards, explicit review/challenge/retirement lifecycle state, and exact contract/profile-manifest bindings without changing `minimum-v0.1` verdict semantics.
 - Added an optional claim DAG sidecar with explicit claim/assumption/evidence dependencies, required-path exposure triage, and Mermaid rendering without numeric fragility scoring or scientific adjudication.
 - Added a thin official GitHub Action that sets up Python and delegates contract gating to the existing CLI, preserving the same READY / REVIEW / BLOCK and `--warnings-as-errors` exit semantics.
