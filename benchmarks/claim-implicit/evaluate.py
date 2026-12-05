@@ -324,7 +324,7 @@ def evaluate(
             cid=candidate["id"]
             ann=annotations[(family,ident,arm,cid)]
             ref=ann["matched_reference_id"]
-            valid=bool(ref and ann["supported"] and ann["duplicate_of"] is None and ref not in found)
+            valid=bool(ref and ann["supported"] and ann["duplicate_of"] is None and ref not in found and candidate["family"] == gold[ident][ref]["family"])
             if valid:
                 found.add(ref)
                 tp+=1
