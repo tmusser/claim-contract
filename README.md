@@ -405,6 +405,8 @@ See the [worked onboarding example](skills/claim-foil/EXAMPLE.md).
 
 It separates the source claim and declarations from packet-local `IMPLICIT_CANDIDATE` statements; each candidate has a concrete input trigger, a consequence if false, an unknown, an inspectable check, and a suggested operator choice. The skill deliberately rejects generic caveats, unrequested business decisions, and unsupported extrapolations. It is an **agent reasoning guide**, not a CLI command, automatic parser, claim ledger entry, or a new verdict.
 
+The [24-case claim-implicit utility benchmark](benchmarks/claim-implicit/README.md) freezes a strong baseline comparison, human-review rubric, and scoring harness for precision, recall, unsupported candidates, duplication, actionability, and abstention. Reference proposals are **not yet independently adjudicated**; there are no empirical model results in the freeze.
+
 See the [source-anchored onboarding inventory](skills/claim-implicit/EXAMPLE.md). Unlike `claim-foil` (competing explanations), `claim-implicit` makes hidden **warrants and conditional decision bridges** visible for the operator to accept, investigate, or discard.
 
 ## Relationship to chart-contract

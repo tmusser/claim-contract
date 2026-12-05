@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "type": "claim_contract.claim_implicit_benchmark_protocol",
+  "case_count": 24,
+  "arms": [
+    "strong_baseline",
+    "claim_implicit_skill"
+  ],
+  "run_rules": {
+    "same_model_within_pair": true,
+    "same_decoding_settings": true,
+    "fresh_context_per_case_and_arm": true,
+    "identical_case_input": true,
+    "identical_output_format": true,
+    "no_access_to_reference_labels": true,
+    "require_both_arms_for_every_case": true
+  },
+  "instruction": {
+    "common_output_contract": "output_contract.txt",
+    "strong_baseline": "baseline_prompt.txt",
+    "claim_implicit_skill": "skills/claim-implicit/SKILL.md (snapshot skill text with frozen cases)",
+    "note": "For both arms prepend the same case JSON and append output_contract. The baseline gets only baseline_prompt; the skill arm gets the exact skill SKILL.md text instead. Freeze and record skill source Git commit/revision when running."
+  },
+  "status": {
+    "human_reference_labels": "not_adjudicated",
+    "agent_outputs": "not_run",
+    "scores": "not_computed"
+  },
+  "claims": {
+    "scientific_validation": false,
+    "automatic_adjudication": false,
+    "empirical_superiority_not_established": true
+  }
+}

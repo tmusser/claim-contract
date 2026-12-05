@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "type": "claim_contract.claim_implicit_reference_proposals",
+  "status": "author_proposed_unadjudicated",
+  "cases": [
+    {
+      "case_id": "W01",
+      "targets": [
+        {
+          "reference_id": "W01-01",
+          "family": "WARRANT",
+          "proposition": "Unrelated simultaneous product changes and time trends did not account for the reported pre/post activation difference.",
+          "trigger_locator": "case:W01:claim",
+          "suggested_check": "Inspect launch calendar and design/identification evidence separating treatment from calendar changes."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "W02",
+      "targets": [
+        {
+          "reference_id": "W02-01",
+          "family": "WARRANT",
+          "proposition": "Changes in incoming traffic composition did not account for the conversion difference attributed to reallocation.",
+          "trigger_locator": "case:W02:claim",
+          "suggested_check": "Compare periods' acquisition mix and design evidence for separating composition from allocation."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "W03",
+      "targets": [
+        {
+          "reference_id": "W03-01",
+          "family": "WARRANT",
+          "proposition": "Treatment and control purchase rates used equivalent eligibility and event-counting logic.",
+          "trigger_locator": "case:W03:claim",
+          "suggested_check": "Inspect eligibility filters and instrumentation paths for both experiment arms."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "W04",
+      "targets": [
+        {
+          "reference_id": "W04-01",
+          "family": "WARRANT",
+          "proposition": "Survey respondents adequately represent the customer base for the stated general claim.",
+          "trigger_locator": "case:W04:claim",
+          "suggested_check": "Inspect the sampling frame, response-rate stratification and nonresponse differences."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "W05",
+      "targets": [
+        {
+          "reference_id": "W05-01",
+          "family": "WARRANT",
+          "proposition": "The concurrent retention program did not materially account for the observed churn shift attributed to pricing.",
+          "trigger_locator": "case:W05:claim",
+          "suggested_check": "Disentangle pricing exposure from the retention program with observed timing and comparison evidence."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "W06",
+      "targets": [
+        {
+          "reference_id": "W06-01",
+          "family": "WARRANT",
+          "proposition": "Qualified-lead events and eligibility were measured comparably across the pre/post periods.",
+          "trigger_locator": "case:W06:claim",
+          "suggested_check": "Compare pre/post event definitions, filters and instrumentation logs."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D01",
+      "targets": [
+        {
+          "reference_id": "D01-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "The expected benefit of avoided false negatives outweighs the additional false positives and deployment burden.",
+          "trigger_locator": "case:D01:decision",
+          "suggested_check": "Evaluate the error-cost tradeoff using operator-approved costs and production constraints."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D02",
+      "targets": [
+        {
+          "reference_id": "D02-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "Stopping Paid Search will not remove enough incremental conversions to outweigh its cost savings.",
+          "trigger_locator": "case:D02:decision",
+          "suggested_check": "Inspect incrementality or alternative-attribution evidence before zeroing spend."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D03",
+      "targets": [
+        {
+          "reference_id": "D03-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "Peak-load and escalation risk remain acceptable with one support agent.",
+          "trigger_locator": "case:D03:decision",
+          "suggested_check": "Inspect ticket peak distributions, escalation severity and SLA risk under one-agent coverage."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D04",
+      "targets": [
+        {
+          "reference_id": "D04-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "Incremental margin at expanded stores exceeds incremental staffing, security and operating costs.",
+          "trigger_locator": "case:D04:decision",
+          "suggested_check": "Model incremental costs and contribution margin for proposed rollout locations."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D05",
+      "targets": [
+        {
+          "reference_id": "D05-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "The harm from false-positive customer blocks is acceptable relative to avoided fraud losses.",
+          "trigger_locator": "case:D05:decision",
+          "suggested_check": "Estimate false-positive impact and define escalation or appeal thresholds before enabling hard blocks."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "D06",
+      "targets": [
+        {
+          "reference_id": "D06-01",
+          "family": "DECISION_BRIDGE",
+          "proposition": "Switching suppliers preserves acceptable total landed cost, supply capacity and lead-time reliability.",
+          "trigger_locator": "case:D06:decision",
+          "suggested_check": "Evaluate price, capacity, delay and quality tradeoffs at full order volume."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S01",
+      "targets": [
+        {
+          "reference_id": "S01-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "The activation mechanism applies to returning users despite different prior exposure and behavior.",
+          "trigger_locator": "case:S01:extension",
+          "suggested_check": "Compare returning-user baselines and mechanisms or run a returning-user study."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S02",
+      "targets": [
+        {
+          "reference_id": "S02-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "Regional audience and channel differences will not materially alter the campaign's effect nationally.",
+          "trigger_locator": "case:S02:extension",
+          "suggested_check": "Assess channel/audience mix across target regions or run staged pilots."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S03",
+      "targets": [
+        {
+          "reference_id": "S03-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "Seasonal changes in audience, content and engagement will not eliminate the July uplift in winter.",
+          "trigger_locator": "case:S03:extension",
+          "suggested_check": "Inspect year-over-year seasonal patterns or run winter validation."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S04",
+      "targets": [
+        {
+          "reference_id": "S04-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "Paid subscribers respond to the feature similarly to free-trial users for retention.",
+          "trigger_locator": "case:S04:extension",
+          "suggested_check": "Check cohort behaviors or test retention among paid subscribers."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S05",
+      "targets": [
+        {
+          "reference_id": "S05-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "The changed navigation addresses the same checkout friction on mobile despite a different interface.",
+          "trigger_locator": "case:S05:extension",
+          "suggested_check": "Inspect mobile checkout journeys or run mobile-specific validation."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "S06",
+      "targets": [
+        {
+          "reference_id": "S06-01",
+          "family": "SCOPE_TRANSFER",
+          "proposition": "Future transaction patterns and labels will remain sufficiently comparable for the model's performance to transfer.",
+          "trigger_locator": "case:S06:extension",
+          "suggested_check": "Specify drift monitoring and evaluate on more recent temporal holdouts."
+        }
+      ],
+      "rationale": "Proposed material implicit proposition; independent review required before scoring."
+    },
+    {
+      "case_id": "N01",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    },
+    {
+      "case_id": "N02",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    },
+    {
+      "case_id": "N03",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    },
+    {
+      "case_id": "N04",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    },
+    {
+      "case_id": "N05",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    },
+    {
+      "case_id": "N06",
+      "targets": [],
+      "rationale": "Author proposes no admissible implicit candidate; independent review may disagree."
+    }
+  ]
+}
