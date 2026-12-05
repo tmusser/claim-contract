@@ -34,6 +34,7 @@ This roadmap records possible directions, not promises or release commitments.
 - Added a 24-case, synthetically authored `claim-implicit` utility evaluation freeze across warrants, decision bridges, scope transfer and abstention, with a strong baseline arm, provisional human-review targets, and a deterministic scored-output harness; no independent adjudication or real model results are included.
 - Published a versioned assumptions-ledger sidecar schema with typed assumption cards, explicit review/challenge/retirement lifecycle state, and exact contract/profile-manifest bindings without changing `minimum-v0.1` verdict semantics.
 - Added an optional claim DAG sidecar with explicit claim/assumption/evidence dependencies, required-path exposure triage, and Mermaid rendering without numeric fragility scoring or scientific adjudication.
+- Added read-only assumptions-ledger list/show/verify with explicit contract/profile identity checks, recorded-state filters, and no automatic lifecycle transitions or verdict changes.
 - Added a thin official GitHub Action that sets up Python and delegates contract gating to the existing CLI, preserving the same READY / REVIEW / BLOCK and `--warnings-as-errors` exit semantics.
 - Unified graph and DAG tooling under the primary `claim-contract` command tree while preserving the older executables as compatibility aliases.
 - Added deterministic per-rule trace inspection so agents and analysts can distinguish triggered rules, applicable passes, and non-applicable rules without changing validator verdict semantics.

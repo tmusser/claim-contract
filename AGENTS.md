@@ -211,6 +211,10 @@ When using it:
 
 See [the onboarding example](skills/claim-implicit/EXAMPLE.md). The [operator-utility benchmark](benchmarks/claim-implicit/README.md) is a *pre-run evaluation freeze*: its example reference targets are author proposals, not independent labels. Preserve their separation from independently adjudicated gold, agent outputs, and manually reviewed matches; do not claim a performance advantage without observed evidence. This does not change `minimum-v0.1` behavior.
 
+## Assumptions-ledger inspection boundary
+
+Use `claim-contract assumptions list/show` to inspect recorded states, and `assumptions verify` to gate on mismatch with the exact supplied contract and profile semantics. These operations are read-only and do not infer assumption truth, promote status, modify a contract, or change READY/REVIEW/BLOCK. A saved `--profile-manifest` can verify historical bindings but does not assert compatibility with installed rules. Preserve the ledger's claimed REVIEWED/CHALLENGED states and do not treat referenced evidence as independently inspected. See [docs/ASSUMPTIONS_INSPECTION.md](docs/ASSUMPTIONS_INSPECTION.md).
+
 ## Packet link boundary
 
 Keep each review packet beside, or link it to, the contracts and validator outputs it cites.

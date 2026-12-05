@@ -121,6 +121,10 @@ The synthetic fixture in [`examples/assumptions_ledger/`](../examples/assumption
 
 The companion contract still has `identifying_assumptions_documented: true`. That is deliberate: the assumptions are documented, but one remains challenged. `minimum-v0.1` continues to require qualified human review through `CC305` and does not interpret the ledger as an automatic causal-validity judgment.
 
+## Read-only inspection and binding verification
+
+Use [`claim-contract assumptions list/show/verify`](ASSUMPTIONS_INSPECTION.md) to inspect exact stable IDs, statuses and recorded review/challenge information, and to check whether the ledger's bound contract and profile semantics still match. The dedicated `verify` command exits nonzero for binding drift, while list/show remain inspection-only and report mismatches in their output. You can supply a frozen profile manifest explicitly to compare historical semantics without reinterpreting the installed profile. Neither command changes the ledger, contract, DAG, or validator verdict.
+
 ## What v1 does not do
 
 The assumptions ledger does not:
