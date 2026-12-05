@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "type": "claim_contract.claim_implicit_benchmark_cases",
+  "benchmark_version": "v1",
+  "case_count": 24,
+  "freeze_note": "Synthetic, author-constructed cases. Reference targets are provisional until independent human review; no model outputs are in this freeze.",
+  "cases": [
+    {
+      "id": "W01",
+      "family": "warrant",
+      "source_locator": "case:W01:claim",
+      "claim": "The onboarding redesign increased activation by 8%.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "method: observational before/after",
+        "population: new visitors in April–June",
+        "identifying assumptions: not documented"
+      ],
+      "observed": []
+    },
+    {
+      "id": "W02",
+      "family": "warrant",
+      "source_locator": "case:W02:claim",
+      "claim": "The new channel allocation caused a 12% improvement in conversions.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "comparison: this quarter versus previous quarter",
+        "traffic mix check: not supplied"
+      ],
+      "observed": []
+    },
+    {
+      "id": "W03",
+      "family": "warrant",
+      "source_locator": "case:W03:claim",
+      "claim": "The A/B treatment improved the seven-day purchase rate.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "metric definition: purchases within seven days / eligible exposures",
+        "event-logging audit: not supplied"
+      ],
+      "observed": []
+    },
+    {
+      "id": "W04",
+      "family": "warrant",
+      "source_locator": "case:W04:claim",
+      "claim": "Survey results show the whole customer base is more satisfied.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "responses: 500 voluntary submissions",
+        "population: all customers",
+        "response bias assessment: not supplied"
+      ],
+      "observed": []
+    },
+    {
+      "id": "W05",
+      "family": "warrant",
+      "source_locator": "case:W05:claim",
+      "claim": "The pricing revision reduced churn.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "design: before/after",
+        "concurrent retention program launched during comparison window"
+      ],
+      "observed": []
+    },
+    {
+      "id": "W06",
+      "family": "warrant",
+      "source_locator": "case:W06:claim",
+      "claim": "The new search interface increased qualified-lead submissions.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "periods: before and after launch",
+        "qualified lead definition documented, independent logging audit not supplied"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D01",
+      "family": "decision_bridge",
+      "source_locator": "case:D01:claim",
+      "claim": "The new classifier reduced false negatives in validation.",
+      "explicit_decision": "Deploy the classifier to production this quarter.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "false positives: increased in held-out evaluation",
+        "deployment cost: unknown"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D02",
+      "family": "decision_bridge",
+      "source_locator": "case:D02:claim",
+      "claim": "Paid Search showed the lowest last-click ROI.",
+      "explicit_decision": "Stop all Paid Search spending next month.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "attribution method: last-click",
+        "incremental contribution: not measured"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D03",
+      "family": "decision_bridge",
+      "source_locator": "case:D03:claim",
+      "claim": "Average support-ticket volume fell after self-service launch.",
+      "explicit_decision": "Reduce on-call support coverage from two agents to one.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "mean volume reduced 18%",
+        "tail incidents and response SLA not analyzed"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D04",
+      "family": "decision_bridge",
+      "source_locator": "case:D04:claim",
+      "claim": "Longer store hours increased gross sales at the pilot location.",
+      "explicit_decision": "Extend all stores' hours immediately.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "gross sales lift at pilot: 6%",
+        "staffing and security cost: not supplied"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D05",
+      "family": "decision_bridge",
+      "source_locator": "case:D05:claim",
+      "claim": "Fraud flags caught more suspicious sessions in offline testing.",
+      "explicit_decision": "Automatically block all flagged customers.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "false-positive incidence: unknown",
+        "manual review currently in place"
+      ],
+      "observed": []
+    },
+    {
+      "id": "D06",
+      "family": "decision_bridge",
+      "source_locator": "case:D06:claim",
+      "claim": "Supplier B had fewer observed defects than Supplier A.",
+      "explicit_decision": "Switch every production order to Supplier B.",
+      "explicit_scope_extension": null,
+      "declared": [
+        "unit prices, capacity and lead times: not checked"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S01",
+      "family": "scope_transfer",
+      "source_locator": "case:S01:claim",
+      "claim": "Activation increased among first-time users during the trial.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "The same gain will hold for returning users.",
+      "declared": [
+        "population: first-time users only"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S02",
+      "family": "scope_transfer",
+      "source_locator": "case:S02:claim",
+      "claim": "The campaign improved response in the Northeast pilot.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "We expect the same improvement nationally.",
+      "declared": [
+        "region: Northeastern pilot",
+        "other-region execution: not evaluated"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S03",
+      "family": "scope_transfer",
+      "source_locator": "case:S03:claim",
+      "claim": "July email engagement rose after the template change.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "That uplift should persist across the winter season.",
+      "declared": [
+        "window: July",
+        "seasonality: unassessed"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S04",
+      "family": "scope_transfer",
+      "source_locator": "case:S04:claim",
+      "claim": "The feature increased retention among free-trial users.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "We predict an equivalent gain among paid subscribers.",
+      "declared": [
+        "population: trial subscribers",
+        "paid-user cohort: not tested"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S05",
+      "family": "scope_transfer",
+      "source_locator": "case:S05:claim",
+      "claim": "Desktop checkout completion improved after navigation changes.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "Mobile checkout should improve by the same amount.",
+      "declared": [
+        "platform: desktop only",
+        "mobile interface differs"
+      ],
+      "observed": []
+    },
+    {
+      "id": "S06",
+      "family": "scope_transfer",
+      "source_locator": "case:S06:claim",
+      "claim": "A fraud-screening model performed well on the 2024 test sample.",
+      "explicit_decision": null,
+      "explicit_scope_extension": "It will maintain that performance on next year's transactions.",
+      "declared": [
+        "evaluation: 2024 held-out sample",
+        "future transaction drift: unexamined"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N01",
+      "family": "abstain",
+      "source_locator": "case:N01:claim",
+      "claim": "In the supplied table, 51 of 100 responding users selected option A.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "scope: the 100 respondents only",
+        "count: directly transcribed from table"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N02",
+      "family": "abstain",
+      "source_locator": "case:N02:claim",
+      "claim": "The report defines the metric as 15 signups divided by 60 eligible visitors.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "source reports numerator 15 and denominator 60",
+        "no claim about effect, decision, or other population"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N03",
+      "family": "abstain",
+      "source_locator": "case:N03:claim",
+      "claim": "The log contains 78 events with status 'submitted'.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "source: inspected log subset",
+        "statement limited to that subset"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N04",
+      "family": "abstain",
+      "source_locator": "case:N04:claim",
+      "claim": "We have not established whether the redesign improved activation.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "no comparison results provided",
+        "no proposed decision"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N05",
+      "family": "abstain",
+      "source_locator": "case:N05:claim",
+      "claim": "The diagnostic notebook lists three declared assumptions for review.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "statement concerns inventory presence only",
+        "no inference about assumption truth"
+      ],
+      "observed": []
+    },
+    {
+      "id": "N06",
+      "family": "abstain",
+      "source_locator": "case:N06:claim",
+      "claim": "This month, the dashboard displayed a conversion rate of 4%.",
+      "explicit_decision": null,
+      "explicit_scope_extension": null,
+      "declared": [
+        "statement describes dashboard display only",
+        "no interpretation or deployment action"
+      ],
+      "observed": []
+    }
+  ]
+}
