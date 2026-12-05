@@ -298,3 +298,43 @@ def test_cli_returns_error_for_missing_evidence(tmp_path, capsys) -> None:
     ) for arg in (f"--{name}", str(path))])
     assert rc == 2
     assert "Input error" in capsys.readouterr().err
+
+
+def test_result_conforms_to_published_schema(tmp_path) -> None:
+    import jsonschema
+
+    gold, runs, annotations = _synthetic_run(tmp_path)
+    result = _score(gold, runs, annotations)
+    schema = _json(ROOT / "schemas/claim-implicit-benchmark-result-v1.schema.json")
+    jsonschema.Draft202012Validator.check_schema(schema)
+    jsonschema.validate(result, schema)
+
+
+def test_incorrect_candidate_family_cannot_count_as_reference_match(tmp_path) -> None:
+    gold, runs, annotations = _synthetic_run(tmp_path)
+    payload = _json(runs)
+    response = next(x for x in payload["model_families"][0]["responses"]
+                    if x["case_id"] == "D01" and x["arm"] == "claim_implicit_skill")
+    response["candidates"][0]["family"] = "WARRANT"
+    runs.write_text(json.dumps(payload), encoding="utf-8")
+    ann_payload = _json(annotations)
+    ann_payload["runs_sha256"] = _sha(runs)
+    for ann in ann_payload["annotations"]:
+        if ann["case_id"] == "D01" and ann["arm"] == "claim_implicit_skill":
+            ann["response_sha256"] = evaluator._sha_json(response["candidates"])
+    annotations.write_text(json.dumps(ann_payload), encoding="utf-8")
+    result = _score(gold, runs, annotations)
+    row = next(x for x in result["cases"]
+               if x["case_id"] == "D01" and x["arm"] == "claim_implicit_skill")
+    assert row["tp"] == 0
+    assert row["fp"] == 1
+    assert row["fn"] == 1
+
+
+def test_duplicate_source_case_ids_fail_closed(tmp_path) -> None:
+    cases_file = tmp_path / "cases.json"
+    cases = _json(BENCH / "cases.json")
+    cases["cases"][1]["id"] = cases["cases"][0]["id"]
+    cases_file.write_text(json.dumps(cases), encoding="utf-8")
+    with pytest.raises(ValueError, match="Duplicate/missing case ID"):
+        evaluator._cases(cases_file)
