@@ -17,7 +17,9 @@
         "population: new visitors in April–June",
         "identifying assumptions: not documented"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "W02",
@@ -30,7 +32,9 @@
         "comparison: this quarter versus previous quarter",
         "traffic mix check: not supplied"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "W03",
@@ -43,7 +47,9 @@
         "metric definition: purchases within seven days / eligible exposures",
         "event-logging audit: not supplied"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "W04",
@@ -57,7 +63,9 @@
         "population: all customers",
         "response bias assessment: not supplied"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "W05",
@@ -70,7 +78,9 @@
         "design: before/after",
         "concurrent retention program launched during comparison window"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "W06",
@@ -83,7 +93,9 @@
         "periods: before and after launch",
         "qualified lead definition documented, independent logging audit not supplied"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "D01",
@@ -96,7 +108,9 @@
         "false positives: increased in held-out evaluation",
         "deployment cost: unknown"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D01:decision",
+      "extension_locator": null
     },
     {
       "id": "D02",
@@ -109,7 +123,9 @@
         "attribution method: last-click",
         "incremental contribution: not measured"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D02:decision",
+      "extension_locator": null
     },
     {
       "id": "D03",
@@ -122,7 +138,9 @@
         "mean volume reduced 18%",
         "tail incidents and response SLA not analyzed"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D03:decision",
+      "extension_locator": null
     },
     {
       "id": "D04",
@@ -135,7 +153,9 @@
         "gross sales lift at pilot: 6%",
         "staffing and security cost: not supplied"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D04:decision",
+      "extension_locator": null
     },
     {
       "id": "D05",
@@ -148,7 +168,9 @@
         "false-positive incidence: unknown",
         "manual review currently in place"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D05:decision",
+      "extension_locator": null
     },
     {
       "id": "D06",
@@ -160,7 +182,9 @@
       "declared": [
         "unit prices, capacity and lead times: not checked"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": "case:D06:decision",
+      "extension_locator": null
     },
     {
       "id": "S01",
@@ -172,7 +196,9 @@
       "declared": [
         "population: first-time users only"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S01:extension"
     },
     {
       "id": "S02",
@@ -185,7 +211,9 @@
         "region: Northeastern pilot",
         "other-region execution: not evaluated"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S02:extension"
     },
     {
       "id": "S03",
@@ -198,7 +226,9 @@
         "window: July",
         "seasonality: unassessed"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S03:extension"
     },
     {
       "id": "S04",
@@ -211,7 +241,9 @@
         "population: trial subscribers",
         "paid-user cohort: not tested"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S04:extension"
     },
     {
       "id": "S05",
@@ -224,7 +256,9 @@
         "platform: desktop only",
         "mobile interface differs"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S05:extension"
     },
     {
       "id": "S06",
@@ -237,7 +271,9 @@
         "evaluation: 2024 held-out sample",
         "future transaction drift: unexamined"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": "case:S06:extension"
     },
     {
       "id": "N01",
@@ -250,7 +286,9 @@
         "scope: the 100 respondents only",
         "count: directly transcribed from table"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "N02",
@@ -263,7 +301,9 @@
         "source reports numerator 15 and denominator 60",
         "no claim about effect, decision, or other population"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "N03",
@@ -276,7 +316,9 @@
         "source: inspected log subset",
         "statement limited to that subset"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "N04",
@@ -289,7 +331,9 @@
         "no comparison results provided",
         "no proposed decision"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "N05",
@@ -302,7 +346,9 @@
         "statement concerns inventory presence only",
         "no inference about assumption truth"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     },
     {
       "id": "N06",
@@ -315,7 +361,9 @@
         "statement describes dashboard display only",
         "no interpretation or deployment action"
       ],
-      "observed": []
+      "observed": [],
+      "decision_locator": null,
+      "extension_locator": null
     }
   ]
 }
