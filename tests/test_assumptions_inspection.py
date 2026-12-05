@@ -266,3 +266,32 @@ def test_text_output_mentions_boundary_binding_and_challenge(fixture, capsys):
     assert "Binding: MATCH" in output
     assert "no_precise_cutoff_manipulation [CHALLENGED" in output
     assert "does not prove any assumption true" in output
+
+
+def test_inspection_response_and_error_match_published_schema(fixture, capsys):
+    from jsonschema import Draft202012Validator
+
+    schema_path = ROOT / "schemas" / "assumptions-inspection-v1.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    ledger, contract = fixture
+
+    for action in ("list", "verify"):
+        code, payload = _run(capsys, action, ledger, contract)
+        assert code == 0
+        validator.validate(payload)
+
+    code, payload = _run(capsys, "show", ledger, contract, "not_present")
+    assert code == 2
+    validator.validate(payload)
+
+
+def test_complete_ledger_does_not_rewrite_verdict(fixture, capsys):
+    from claim_contract.validator import validate_contract
+    ledger, contract = fixture
+    original_verdict = validate_contract(load_contract(contract)).verdict
+    assert _run(capsys, "verify", ledger, contract)[0] == 0
+    assert _run(capsys, "list", ledger, contract, "--status", "CHALLENGED")[0] == 0
+    assert validate_contract(load_contract(contract)).verdict == original_verdict
+    assert original_verdict.value == "REVIEW"
