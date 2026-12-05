@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/assumptions-inspection-v1.schema.json",
+  "title": "Read-only assumptions-ledger inspection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "tool",
+    "scope_notice",
+    "scientific_validation",
+    "automatic_adjudication",
+    "mutates_contract",
+    "changes_validation_verdict"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "type": {
+      "const": "claim_contract.assumptions_inspection"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "claim-contract"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "scope_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scientific_validation": {
+      "const": false
+    },
+    "automatic_adjudication": {
+      "const": false
+    },
+    "mutates_contract": {
+      "const": false
+    },
+    "changes_validation_verdict": {
+      "const": false
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "status",
+        "profile_source",
+        "checks",
+        "mismatches"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "MATCH",
+            "MISMATCH"
+          ]
+        },
+        "profile_source": {
+          "enum": [
+            "installed",
+            "supplied"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "required": [
+            "contract_sha256",
+            "profile_manifest_sha256",
+            "contract_version",
+            "contract_profile",
+            "manifest_profile",
+            "claim_text"
+          ],
+          "properties": {
+            "contract_sha256": {
+              "$ref": "#/$defs/check"
+            },
+            "profile_manifest_sha256": {
+              "$ref": "#/$defs/check"
+            },
+            "contract_version": {
+              "$ref": "#/$defs/check"
+            },
+            "contract_profile": {
+              "$ref": "#/$defs/check"
+            },
+            "manifest_profile": {
+              "$ref": "#/$defs/check"
+            },
+            "claim_text": {
+              "$ref": "#/$defs/check"
+            }
+          },
+          "additionalProperties": false
+        },
+        "mismatches": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "contract_sha256",
+              "profile_manifest_sha256",
+              "contract_version",
+              "contract_profile",
+              "manifest_profile",
+              "claim_text"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "total",
+        "selected",
+        "by_status"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_status": {
+          "type": "object",
+          "required": [
+            "OPEN",
+            "REVIEWED",
+            "CHALLENGED",
+            "RETIRED"
+          ],
+          "properties": {
+            "OPEN": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "REVIEWED": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "CHALLENGED": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "RETIRED": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "filters": {
+      "type": "object",
+      "required": [
+        "status",
+        "id"
+      ],
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "OPEN",
+            "REVIEWED",
+            "CHALLENGED",
+            "RETIRED",
+            null
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "aliases",
+          "category",
+          "role",
+          "statement",
+          "scope",
+          "status",
+          "evidence",
+          "caveat",
+          "invalidation_trigger",
+          "provenance",
+          "review",
+          "challenge",
+          "retirement",
+          "supersedes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "REVIEWED",
+              "CHALLENGED",
+              "RETIRED"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "binding",
+        "counts",
+        "filters",
+        "assumptions"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "required": [
+        "error"
+      ],
+      "not": {
+        "required": [
+          "binding"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": [
+        "status",
+        "saved",
+        "current"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "MATCH",
+            "MISMATCH"
+          ]
+        },
+        "saved": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
