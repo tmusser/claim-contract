@@ -9,6 +9,13 @@ from pathlib import Path
 
 import yaml
 
+from .assumptions_inspect import (
+    ASSUMPTIONS_INSPECTION_TYPE,
+    ASSUMPTIONS_SCOPE_NOTICE,
+    ASSUMPTION_STATUSES,
+    format_assumptions_inspection,
+    inspect_assumptions,
+)
 from .binding import (
     build_contract_binding,
     build_profile_manifest_binding,
@@ -316,6 +323,42 @@ def build_parser() -> argparse.ArgumentParser:
         help="Shortcut for --format json.",
     )
     profile_diff.set_defaults(format="text")
+
+    assumptions = subparsers.add_parser(
+        "assumptions",
+        help="Inspect a bound assumptions-ledger sidecar without changing verdicts.",
+    )
+    assumption_commands = assumptions.add_subparsers(
+        dest="assumptions_command", required=True,
+    )
+    for action in ("list", "show", "verify"):
+        cmd = assumption_commands.add_parser(
+            action,
+            help={
+                "list": "List recorded assumption states and inspect identity drift.",
+                "show": "Show one recorded assumption by stable ID.",
+                "verify": "Gate on exact contract/profile-manifest binding mismatches.",
+            }[action],
+        )
+        cmd.add_argument("ledger", help="Path to the v1 assumptions ledger YAML or JSON.")
+        if action == "show":
+            cmd.add_argument("assumption_id", help="Exact stable assumption ID.")
+        cmd.add_argument("--contract", required=True, help="Current analytical contract path.")
+        cmd.add_argument(
+            "--profile-manifest",
+            help="Optional saved profile-manifest JSON for historical identity checks.",
+        )
+        if action == "list":
+            cmd.add_argument(
+                "--status", choices=ASSUMPTION_STATUSES,
+                help="Filter recorded assumption statuses (does not change binding checks).",
+            )
+        output = cmd.add_mutually_exclusive_group()
+        output.add_argument("--format", choices=("text", "json"))
+        output.add_argument(
+            "--json", action="store_const", const="json", dest="format",
+        )
+        cmd.set_defaults(format="text")
 
     ledger = subparsers.add_parser(
         "ledger",
@@ -778,6 +821,49 @@ def _format_profile_diff_text(diff: ProfileDiff) -> str:
     return "\n".join(lines)
 
 
+def _run_assumptions(args: argparse.Namespace) -> int:
+    try:
+        result = inspect_assumptions(
+            Path(args.ledger),
+            Path(args.contract),
+            profile_manifest_path=(
+                Path(args.profile_manifest)
+                if args.profile_manifest is not None else None
+            ),
+            status=getattr(args, "status", None),
+            assumption_id=getattr(args, "assumption_id", None),
+            include_cards=args.assumptions_command != "verify",
+        )
+    except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+        message = f"Input error: {exc}"
+        if args.format == "json":
+            print(json.dumps({
+                "schema_version": "1.0",
+                "type": ASSUMPTIONS_INSPECTION_TYPE,
+                "tool": {"name": TOOL_NAME, "version": TOOL_VERSION},
+                "scope_notice": ASSUMPTIONS_SCOPE_NOTICE,
+                "scientific_validation": False,
+                "automatic_adjudication": False,
+                "mutates_contract": False,
+                "changes_validation_verdict": False,
+                "error": {"message": message},
+            }, indent=2, sort_keys=True))
+        else:
+            print(message, file=sys.stderr)
+            print(ASSUMPTIONS_SCOPE_NOTICE, file=sys.stderr)
+        return 2
+
+    if args.format == "json":
+        print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+    else:
+        print(format_assumptions_inspection(result))
+    # list/show are read-only queries; a completed inspection returns 0 even if
+    # its returned binding status is MISMATCH. verify gates identity mismatches.
+    if args.assumptions_command == "verify" and result["binding"]["status"] != "MATCH":
+        return 1
+    return 0
+
+
 def _run_profile_diff(before_path: str, after_path: str, output_format: str) -> int:
     try:
         before = load_profile_manifest(before_path)
@@ -1079,6 +1165,8 @@ def main(argv: list[str] | None = None) -> int:
         raise AssertionError(f"Unhandled contract command: {args.contract_command}")
     if args.command == "handoff":
         return _run_chart_handoff(args.contract, args.warnings_as_errors)
+    if args.command == "assumptions":
+        return _run_assumptions(args)
     if args.command == "profile":
         if args.profile_command == "show":
             return _run_profile_show(args.profile, args.format)
