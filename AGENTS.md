@@ -213,7 +213,7 @@ See [the onboarding example](skills/claim-implicit/EXAMPLE.md). The [operator-ut
 
 ## Assumptions-ledger inspection boundary
 
-Use `claim-contract assumptions list/show` to inspect recorded states, and `assumptions verify` to gate on mismatch with the exact supplied contract and profile semantics. These operations are read-only and do not infer assumption truth, promote status, modify a contract, or change READY/REVIEW/BLOCK. A saved `--profile-manifest` can verify historical bindings but does not assert compatibility with installed rules. Preserve the ledger's claimed REVIEWED/CHALLENGED states and do not treat referenced evidence as independently inspected. See [docs/ASSUMPTIONS_INSPECTION.md](docs/ASSUMPTIONS_INSPECTION.md).
+Use `claim-contract assumptions list/show` to inspect recorded states, and `assumptions verify` to gate on mismatch with the exact supplied contract and profile semantics. These operations are read-only and do not infer assumption truth, promote status, modify a contract, or change READY/REVIEW/BLOCK. A saved `--profile-manifest` can verify historical bindings but does not assert compatibility with installed rules. Preserve the ledger's claimed REVIEWED/CHALLENGED states and do not treat referenced evidence as independently inspected. See [docs/ASSUMPTIONS_INSPECTION.md](docs/ASSUMPTIONS_INSPECTION.md). Use the optional [lifecycle audit](docs/ASSUMPTIONS_LIFECYCLE_AUDIT.md) to flag only deterministic record contradictions and review-worthy relationships. Unknown predecessors may exist in prior ledgers; do not claim absent local history is necessarily a broken dependency.
 
 ## Packet link boundary
 

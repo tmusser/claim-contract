@@ -125,6 +125,10 @@ The companion contract still has `identifying_assumptions_documented: true`. Tha
 
 Use [`claim-contract assumptions list/show/verify`](ASSUMPTIONS_INSPECTION.md) to inspect exact stable IDs, statuses and recorded review/challenge information, and to check whether the ledger's bound contract and profile semantics still match. The dedicated `verify` command exits nonzero for binding drift, while list/show remain inspection-only and report mismatches in their output. You can supply a frozen profile manifest explicitly to compare historical semantics without reinterpreting the installed profile. Neither command changes the ledger, contract, DAG, or validator verdict.
 
+## Optional cross-card lifecycle audit
+
+The [read-only lifecycle audit](ASSUMPTIONS_LIFECYCLE_AUDIT.md) identifies cross-card alias conflicts, supersession cycles and chronology contradictions that the individual card schema cannot see. It distinguishes errors from warnings and from predecessor references that may exist in an earlier retained version. It neither promotes lifecycle state nor assesses whether an assumption is true.
+
 ## What v1 does not do
 
 The assumptions ledger does not:

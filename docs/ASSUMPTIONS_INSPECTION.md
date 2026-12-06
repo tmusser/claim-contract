@@ -30,6 +30,10 @@ claim-contract assumptions verify examples/assumptions_ledger/ledger.yaml \
   --profile-manifest /path/to/frozen-profile.json --json
 ```
 
+## Optional lineage and chronology audit
+
+Run `claim-contract assumptions audit LEDGER --contract CONTRACT --json` to check relationships across cards, local predecessor cycles, date ordering, and ambiguous aliases. The audit reuses exact binding verification, reports ERROR/WARN/INFO findings, and can promote WARN to a failing exit with `--warnings-as-errors`. It does not require external predecessor IDs to be present in the same ledger. See [lifecycle audit](ASSUMPTIONS_LIFECYCLE_AUDIT.md).
+
 ## What is checked
 
 The reader checks the v1 ledger's required fields, unique stable IDs, allowed
