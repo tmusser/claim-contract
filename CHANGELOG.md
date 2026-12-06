@@ -12,6 +12,7 @@
 
 ### Added
 
+- Opt-in `claim-contract assumptions audit` for local supersession cycles, recorded lifecycle chronology, ambiguous aliases, and predecessor-transition warnings. Includes an optional warnings-as-errors gate and versioned JSON schema; never adjudicates assumptions or changes verdicts.
 - Read-only `claim-contract assumptions list/show/verify` with stable-ID and status inspection, structural/lifecycle guards, explicit parsed-contract/profile-manifest/version/claim-text binding comparisons, historical manifest support, and no changes to validator verdicts.
 - Published `claim_contract.assumptions_inspection` v1 JSON output schema, human-readable diagnostics, and adversarial binding-drift tests.
 - Frozen 24-case `claim-implicit` operator-utility benchmark with strong prompting baseline, six abstention cases, author-proposed reference targets explicitly awaiting independent adjudication, human-label rubric, and deterministic case-level scoring for precision, recall, unsupported candidates, duplication and actionable checks. No empirical model results are included.

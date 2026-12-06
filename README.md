@@ -272,6 +272,7 @@ claim-contract receipts inspect path/to/contract.yaml path/to/receipts.yaml --js
 claim-contract assumptions list examples/assumptions_ledger/ledger.yaml --contract examples/assumptions_ledger/contract.yaml --json
 claim-contract assumptions show examples/assumptions_ledger/ledger.yaml continuity_at_cutoff --contract examples/assumptions_ledger/contract.yaml
 claim-contract assumptions verify examples/assumptions_ledger/ledger.yaml --contract examples/assumptions_ledger/contract.yaml --json
+claim-contract assumptions audit examples/assumptions_ledger/ledger.yaml --contract examples/assumptions_ledger/contract.yaml --json
 claim-contract contract diff baseline.yaml returned.yaml --fail-on-change --json
 claim-contract packet check path/to/packet.md
 claim-contract packet check path/to/packet.md --json
@@ -312,7 +313,7 @@ For Claude-to-Codex packet authoring, use the [persistent output delegation reci
 
 `packet audit` reconciles a caller-retained structured task and baseline inventory with per-check and per-question `review-work.json` records in the returned packet, flagging omitted, blocked, or unsupported work. It checks record coverage and artifact presence, not execution or analytical quality. See [review work audit](docs/REVIEW_AUDIT.md).
 
-`assumptions list/show/verify` inspect the optional v1 assumptions sidecar and compare exact parsed-contract identity, profile-manifest semantics, version, profile, and claim wording. List/show preserve inspection even when identity drifts; verify exits nonzero on a mismatch. Recorded lifecycle states are **not truth states**, and no validator verdict changes. See [assumptions inspection](docs/ASSUMPTIONS_INSPECTION.md).
+`assumptions list/show/verify` inspect the optional v1 assumptions sidecar and compare exact parsed-contract identity, profile-manifest semantics, version, profile, and claim wording. List/show preserve inspection even when identity drifts; verify exits nonzero on a mismatch. Recorded lifecycle states are **not truth states**, and no validator verdict changes. See [assumptions inspection](docs/ASSUMPTIONS_INSPECTION.md). The opt-in [lifecycle audit](docs/ASSUMPTIONS_LIFECYCLE_AUDIT.md) also flags local supersession cycles, contradictory event chronology, and alias ambiguity. Warnings need not fail CI unless requested.
 
 The [caller task controls](docs/REVIEW_TASK.md) and [ready-to-edit task template](templates/review-task.yaml) let a calling agent select contracts, source scope, inspection focus, prioritized questions, proposal mode, effort targets, and report detail. The receiver records its effective assignment and returns answers with completed or blocked work. Effort targets are prompt guidance; hard limits belong in the caller's runtime.
 

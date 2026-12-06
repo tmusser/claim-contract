@@ -9,6 +9,12 @@ from pathlib import Path
 
 import yaml
 
+from .assumptions_audit import (
+    AUDIT_TYPE as ASSUMPTIONS_AUDIT_TYPE,
+    SCOPE_NOTICE as ASSUMPTIONS_AUDIT_NOTICE,
+    audit_assumptions,
+    format_assumptions_audit,
+)
 from .assumptions_inspect import (
     ASSUMPTIONS_INSPECTION_TYPE,
     ASSUMPTIONS_SCOPE_NOTICE,
@@ -331,13 +337,14 @@ def build_parser() -> argparse.ArgumentParser:
     assumption_commands = assumptions.add_subparsers(
         dest="assumptions_command", required=True,
     )
-    for action in ("list", "show", "verify"):
+    for action in ("list", "show", "verify", "audit"):
         cmd = assumption_commands.add_parser(
             action,
             help={
                 "list": "List recorded assumption states and inspect identity drift.",
                 "show": "Show one recorded assumption by stable ID.",
                 "verify": "Gate on exact contract/profile-manifest binding mismatches.",
+                "audit": "Check local supersession and recorded lifecycle chronology.",
             }[action],
         )
         cmd.add_argument("ledger", help="Path to the v1 assumptions ledger YAML or JSON.")
@@ -348,6 +355,11 @@ def build_parser() -> argparse.ArgumentParser:
             "--profile-manifest",
             help="Optional saved profile-manifest JSON for historical identity checks.",
         )
+        if action == "audit":
+            cmd.add_argument(
+                "--warnings-as-errors", action="store_true",
+                help="Make lifecycle warnings fail in addition to errors and binding drift.",
+            )
         if action == "list":
             cmd.add_argument(
                 "--status", choices=ASSUMPTION_STATUSES,
@@ -822,6 +834,39 @@ def _format_profile_diff_text(diff: ProfileDiff) -> str:
 
 
 def _run_assumptions(args: argparse.Namespace) -> int:
+    if args.assumptions_command == "audit":
+        try:
+            result = audit_assumptions(
+                Path(args.ledger),
+                Path(args.contract),
+                profile_manifest=(
+                    Path(args.profile_manifest) if args.profile_manifest is not None else None
+                ),
+                warnings_as_errors=args.warnings_as_errors,
+            )
+        except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+            message = f"Input error: {exc}"
+            if args.format == "json":
+                print(json.dumps({
+                    "schema_version": "1.0",
+                    "type": ASSUMPTIONS_AUDIT_TYPE,
+                    "tool": {"name": TOOL_NAME, "version": TOOL_VERSION},
+                    "scope_notice": ASSUMPTIONS_AUDIT_NOTICE,
+                    "scientific_validation": False,
+                    "automatic_adjudication": False,
+                    "mutates_contract": False,
+                    "changes_validation_verdict": False,
+                    "error": {"message": message},
+                }, indent=2, sort_keys=True))
+            else:
+                print(message, file=sys.stderr)
+                print(ASSUMPTIONS_AUDIT_NOTICE, file=sys.stderr)
+            return 2
+        if args.format == "json":
+            print(json.dumps(result, indent=2, sort_keys=True))
+        else:
+            print(format_assumptions_audit(result))
+        return 0 if result["passed"] else 1
     try:
         result = inspect_assumptions(
             Path(args.ledger),

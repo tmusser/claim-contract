@@ -1,6 +1,6 @@
 # Machine-readable interoperability
 
-`claim-contract validate ... --json` emits exactly one JSON validation document to stdout. `claim-contract trace ... --json` emits exactly one JSON rule-trace document. `claim-contract receipts inspect ... --json` emits exactly one JSON evidence-receipt-inspection document. `claim-contract profile show ... --json` emits exactly one JSON profile-manifest document. `claim-contract handoff chart ...` emits exactly one JSON chart-handoff document. Successful `claim-contract ledger list/show ... --json` commands emit exactly one JSON ledger-inspection document. `claim-contract assumptions list/show/verify ... --json` emits one bound assumptions-inspection document or structured input-error envelope.
+`claim-contract validate ... --json` emits exactly one JSON validation document to stdout. `claim-contract trace ... --json` emits exactly one JSON rule-trace document. `claim-contract receipts inspect ... --json` emits exactly one JSON evidence-receipt-inspection document. `claim-contract profile show ... --json` emits exactly one JSON profile-manifest document. `claim-contract handoff chart ...` emits exactly one JSON chart-handoff document. Successful `claim-contract ledger list/show ... --json` commands emit exactly one JSON ledger-inspection document. `claim-contract assumptions list/show/verify ... --json` emits one bound assumptions-inspection document or structured input-error envelope. `claim-contract assumptions audit ... --json` emits the distinct `claim_contract.assumptions_lifecycle_audit` envelope.
 
 The output is designed for agents, CI jobs, and other tools, but machine readability must not erase the interpretation boundary. Validation reports, rule traces, evidence-receipt inspections, input-error envelopes, profile manifests, and chart handoffs preserve `scientific_validation: false`, an explicit scope notice, and a non-empty `not_evaluated` list where defined by the schema. Ledger inspections preserve the source ledger scope notice plus an explicit `automatic_adjudication: false` / `mutates_ledger: false` boundary.
 
@@ -16,12 +16,17 @@ The following versioned output document types are defined here:
 | `claim_contract.rule_trace` | [`schemas/rule-trace-v1.schema.json`](../schemas/rule-trace-v1.schema.json) | Deterministic per-rule applicability and outcome inspection for one validation path. |
 | `claim_contract.evidence_receipt_inspection` | [`schemas/evidence-receipt-inspection-v1.schema.json`](../schemas/evidence-receipt-inspection-v1.schema.json) | Contract-bound receipt coverage plus pinned repository-ref integrity. |
 | `claim_contract.assumptions_inspection` | [`schemas/assumptions-inspection-v1.schema.json`](../schemas/assumptions-inspection-v1.schema.json) | Read-only recorded assumptions and explicit contract/profile-manifest binding checks. |
+| `claim_contract.assumptions_lifecycle_audit` | [`schemas/assumptions-lifecycle-audit-v1.schema.json`](../schemas/assumptions-lifecycle-audit-v1.schema.json) | Read-only lifecycle chronology and local supersession-graph diagnostics, with optional strict-warning gate. |
 | `claim_contract.error` | [`schemas/error-v1.schema.json`](../schemas/error-v1.schema.json) | A contract that could not be loaded or validated as input. |
 | `claim_contract.profile_manifest` | [`schemas/profile-manifest-v1.schema.json`](../schemas/profile-manifest-v1.schema.json) | Versioned rule metadata for a validation profile. |
 | `claim_contract.chart_handoff` | [`schemas/chart-handoff-v1.schema.json`](../schemas/chart-handoff-v1.schema.json) | Strict bounded claim context for downstream chart work. |
 | `claim_contract.ledger_inspection` | [`schemas/ledger-inspection-v1.schema.json`](../schemas/ledger-inspection-v1.schema.json) | Read-only recorded claim-ledger state for `list` / `show` inspection. |
 
 All currently use `schema_version: "1.0"`, but each schema family evolves independently.
+
+## Assumptions lifecycle-audit envelope
+
+`claim_contract.assumptions_lifecycle_audit` checks local predecessor cycles and event ordering, records warnings for review-worthy alias and transition ambiguities, and includes the v1 identity-binding checks. Unlike `assumptions verify`, it can fail on detected cross-card ERROR findings, or on WARN findings when `--warnings-as-errors` is selected. External predecessor IDs are informational, not presumed invalid. All output declares non-adjudication and no contract/verdict mutation. See [lifecycle audit](ASSUMPTIONS_LIFECYCLE_AUDIT.md).
 
 ## Assumptions inspection envelope
 

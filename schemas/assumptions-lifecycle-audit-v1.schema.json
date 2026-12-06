@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/assumptions-lifecycle-audit-v1.schema.json",
+  "title": "Assumptions ledger lifecycle and local lineage audit v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "tool",
+    "scope_notice",
+    "scientific_validation",
+    "automatic_adjudication",
+    "mutates_contract",
+    "changes_validation_verdict"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "type": {
+      "const": "claim_contract.assumptions_lifecycle_audit"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "claim-contract"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "scope_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scientific_validation": {
+      "const": false
+    },
+    "automatic_adjudication": {
+      "const": false
+    },
+    "mutates_contract": {
+      "const": false
+    },
+    "changes_validation_verdict": {
+      "const": false
+    },
+    "warnings_as_errors": {
+      "type": "boolean"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "status",
+        "profile_source",
+        "checks",
+        "mismatches"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "MATCH",
+            "MISMATCH"
+          ]
+        },
+        "profile_source": {
+          "enum": [
+            "installed",
+            "supplied"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "required": [
+            "contract_sha256",
+            "profile_manifest_sha256",
+            "contract_version",
+            "contract_profile",
+            "manifest_profile",
+            "claim_text"
+          ],
+          "properties": {
+            "contract_sha256": {
+              "$ref": "#/$defs/check"
+            },
+            "profile_manifest_sha256": {
+              "$ref": "#/$defs/check"
+            },
+            "contract_version": {
+              "$ref": "#/$defs/check"
+            },
+            "contract_profile": {
+              "$ref": "#/$defs/check"
+            },
+            "manifest_profile": {
+              "$ref": "#/$defs/check"
+            },
+            "claim_text": {
+              "$ref": "#/$defs/check"
+            }
+          },
+          "additionalProperties": false
+        },
+        "mismatches": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "contract_sha256",
+              "profile_manifest_sha256",
+              "contract_version",
+              "contract_profile",
+              "manifest_profile",
+              "claim_text"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumptions_checked",
+        "local_supersession_edges",
+        "findings"
+      ],
+      "properties": {
+        "assumptions_checked": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "local_supersession_edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ERROR",
+            "WARN",
+            "INFO"
+          ],
+          "properties": {
+            "ERROR": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "WARN": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "INFO": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "code",
+          "assumption_id",
+          "field",
+          "related_id",
+          "reason"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "ERROR",
+              "WARN",
+              "INFO"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assumption_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "related_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "warnings_as_errors",
+        "passed",
+        "binding",
+        "counts",
+        "findings"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "required": [
+        "error"
+      ],
+      "not": {
+        "required": [
+          "passed"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": [
+        "status",
+        "saved",
+        "current"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "MATCH",
+            "MISMATCH"
+          ]
+        },
+        "saved": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
