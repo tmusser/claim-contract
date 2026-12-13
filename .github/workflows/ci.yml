@@ -94,6 +94,8 @@ jobs:
           PY
 
           claim-contract --version
+          claim-contract demo --json > demo-gallery.json
+          claim-contract demo --format markdown > demo-gallery.md
           claim-contract validate examples/descriptive_summary/contract.yaml
           claim-contract validate examples/descriptive_summary/contract.yaml --json > /dev/null
           claim-contract validate examples/missing_uncertainty/contract.yaml
@@ -199,6 +201,13 @@ jobs:
           .venv-smoke/bin/claim-contract-graph prune --json > /dev/null
           .venv-smoke/bin/claim-dag inspect examples/claim_dag/dag.yaml > /dev/null
 
+          # Installed-wheel demo must work outside the repository root and
+          # include bundled YAML, not accidentally use local examples/.
+          demo_tmp="$(mktemp -d)"
+          (cd "$demo_tmp" && "$GITHUB_WORKSPACE/.venv-smoke/bin/claim-contract" demo --json > "$GITHUB_WORKSPACE/demo-installed.json")
+          (cd "$demo_tmp" && "$GITHUB_WORKSPACE/.venv-smoke/bin/claim-contract" demo --case ready --export "$demo_tmp/editable" > /dev/null)
+          test -f "$demo_tmp/editable/ready.yaml"
+
       - name: Verify installed CLI metadata and scope fields
         run: |
           .venv-smoke/bin/python - <<'PY'
@@ -210,6 +219,13 @@ jobs:
           assert Path("version.txt").read_text(encoding="utf-8").strip() == (
               f"{TOOL_NAME} {TOOL_VERSION}"
           )
+
+          demo = json.loads(Path("demo-installed.json").read_text(encoding="utf-8"))
+          assert demo["type"] == "claim_contract.demo"
+          assert [case["report"]["verdict"] for case in demo["cases"]] == [
+              "READY", "REVIEW", "BLOCK",
+          ]
+          assert demo["scientific_validation"] is False
 
           payload = json.loads(Path("report.json").read_text(encoding="utf-8"))
           assert payload["type"] == "claim_contract.report"

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/claim-demo-v1.schema.json",
+  "title": "Synthetic deterministic verdict gallery v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "tool",
+    "scope_notice",
+    "scientific_validation",
+    "automatic_adjudication",
+    "cases",
+    "exported_to"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "type": {
+      "const": "claim_contract.demo"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "claim-contract"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scientific_validation": {
+      "const": false
+    },
+    "automatic_adjudication": {
+      "const": false
+    },
+    "exported_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case",
+          "label",
+          "description",
+          "contract",
+          "report"
+        ],
+        "properties": {
+          "case": {
+            "enum": [
+              "ready",
+              "review",
+              "block"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contract": {
+            "type": "object",
+            "required": [
+              "version",
+              "profile",
+              "claim",
+              "evidence"
+            ]
+          },
+          "report": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "findings",
+              "scientific_validation",
+              "scope_notice",
+              "not_evaluated"
+            ],
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "READY",
+                  "REVIEW",
+                  "BLOCK"
+                ]
+              },
+              "scientific_validation": {
+                "const": false
+              },
+              "scope_notice": {
+                "type": "string",
+                "minLength": 1
+              },
+              "findings": {
+                "type": "array"
+              },
+              "not_evaluated": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

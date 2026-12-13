@@ -22,6 +22,10 @@ Never translate `READY` into:
 - causal
 - safe to publish
 
+## Demo gallery boundary
+
+`claim-contract demo` runs the validator on **synthetic declarations** shipped inside the wheel. Never treat its sample estimates, checks, provenance, or READY status as verified measurements. The demo is illustrative and always returns success when it successfully renders, even for an intentional BLOCK. Use `claim-contract validate` on separately supplied contracts for actual gates. Exported example YAML must be replaced with supported source declarations before use. See [docs/DEMO.md](docs/DEMO.md).
+
 ## Do not invent evidence
 
 - Do not set a check to `true` unless the input or an executed verification step supports it.

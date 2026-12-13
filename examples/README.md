@@ -2,6 +2,8 @@
 
 The examples form a small executable verdict gallery for `minimum-v0.1`.
 
+For a **one-command version that also works from an installed wheel without cloning the repo**, run `claim-contract demo`. It validates bundled copies of these three YAML contracts with the same rules, prints readable findings and next actions, and optionally exports safe-to-edit copies. See [demo walkthrough](../docs/DEMO.md).
+
 | Example | Expected verdict | Expected findings | What it demonstrates |
 | --- | --- | --- | --- |
 | [`descriptive_summary`](descriptive_summary/contract.yaml) | `READY` | none | A complete descriptive declaration satisfies the implemented minimum rules. |

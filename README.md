@@ -36,6 +36,29 @@ The harness only evaluates the information it receives. A complete YAML file can
 
 See [LIMITATIONS.md](LIMITATIONS.md) before using a verdict in an automated workflow.
 
+## Try it in 30 seconds
+
+Install the CLI and run a complete **READY → REVIEW → BLOCK** gallery—no
+checkout, configuration, account, or API key needed:
+
+```bash
+python -m pip install "git+https://github.com/tmusser/claim-contract.git"
+claim-contract demo
+```
+
+The command runs the **real validator** on three explicitly fictional contracts,
+shows the rule findings and next actions, and exits successfully even when its
+illustrative BLOCK appears. Explore one case, share Markdown, or export the
+editable YAML:
+
+```bash
+claim-contract demo --case block --format markdown
+claim-contract demo --export ./my-demo-contracts
+```
+
+This is an onboarding illustration, **not a scientific validity test**.
+See the [demo walkthrough](docs/DEMO.md).
+
 ## What it does
 
 The initial `minimum-v0.1` profile checks a small set of explicit claim/evidence mismatches:
@@ -261,6 +284,10 @@ The canonical structural shape for this profile is published as [`schemas/contra
 
 ```bash
 claim-contract --version
+claim-contract demo
+claim-contract demo --case block --format markdown
+claim-contract demo --export ./my-demo-contracts
+claim-contract demo --json
 claim-contract validate path/to/contract.yaml
 claim-contract validate path/to/contract.yaml --json
 claim-contract validate path/to/contract.yaml --format json
@@ -337,6 +364,8 @@ A `REVIEW` or `BLOCK` chart handoff is still emitted when validation completed, 
 `ledger list` / `show` exit `0` for successful inspection and `2` for ledger-input errors. They never use exit `1` because they do not adjudicate claims. `ledger verify` remains a separate read-only provenance check.
 
 `ui export` exits `0` after writing a read-only static bundle and `2` for malformed ledger, graph, provenance, or output inputs. It does not execute validation or adjudication.
+
+The `demo` command is an illustrative, non-gating gallery. Its JSON output contains the source declarations and actual validator reports; the versioned [demo schema](schemas/claim-demo-v1.schema.json) preserves the same scientific-validation boundaries. A bundled BLOCK does not make `demo` fail. See [docs/DEMO.md](docs/DEMO.md).
 
 ## Machine-readable contract
 

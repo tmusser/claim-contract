@@ -12,6 +12,7 @@
 
 ### Added
 
+- Zero-configuration `claim-contract demo` that runs bundled synthetic READY/REVIEW/BLOCK contracts through the real validator, renders terminal/Markdown/JSON galleries, and optionally exports editable YAML without clobbering user files. Includes wheel-contained resources, result schema, and an isolated installed-wheel CI smoke test.
 - Opt-in `claim-contract assumptions audit` for local supersession cycles, recorded lifecycle chronology, ambiguous aliases, and predecessor-transition warnings. Includes an optional warnings-as-errors gate and versioned JSON schema; never adjudicates assumptions or changes verdicts.
 - Read-only `claim-contract assumptions list/show/verify` with stable-ID and status inspection, structural/lifecycle guards, explicit parsed-contract/profile-manifest/version/claim-text binding comparisons, historical manifest support, and no changes to validator verdicts.
 - Published `claim_contract.assumptions_inspection` v1 JSON output schema, human-readable diagnostics, and adversarial binding-drift tests.

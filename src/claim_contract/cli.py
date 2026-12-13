@@ -38,6 +38,7 @@ from .claim_ui import (
     write_claim_ui_bundle,
 )
 from .dag_cli import add_dag_subparser, run_dag_command
+from .demo import demo
 from .formatters import format_json, format_json_error, format_text
 from .handoff import build_chart_handoff, handoff_exit_code
 from .io import load_contract
@@ -89,6 +90,28 @@ def build_parser() -> argparse.ArgumentParser:
         version=f"{TOOL_NAME} {TOOL_VERSION}",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    demos = subparsers.add_parser(
+        "demo", help="Show READY/REVIEW/BLOCK using bundled synthetic contracts."
+    )
+    demos.add_argument(
+        "--case", choices=("all", "ready", "review", "block"), default="all",
+        help="Show all three examples (default), or select one.",
+    )
+    demo_output = demos.add_mutually_exclusive_group()
+    demo_output.add_argument("--format", choices=("text", "markdown", "json"))
+    demo_output.add_argument(
+        "--json", action="store_const", const="json", dest="format",
+    )
+    demos.set_defaults(format="text")
+    demos.add_argument(
+        "--color", choices=("auto", "always", "never"), default="auto",
+        help="Colorize text in terminals (NO_COLOR disables automatic color).",
+    )
+    demos.add_argument(
+        "--export", metavar="NEW_DIR",
+        help="Copy fictional example YAML into a new, non-existing directory.",
+    )
 
     validate = subparsers.add_parser("validate", help="Validate a YAML or JSON contract.")
     validate.add_argument(
@@ -1173,6 +1196,19 @@ def _run_report_verify(
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "demo":
+        try:
+            print(demo(args.case, args.format, args.export, args.color))
+        except (OSError, ValueError, TypeError, yaml.YAMLError) as exc:
+            message = f"Demo input error: {exc}"
+            if args.format == "json":
+                print(format_json_error(message))
+            else:
+                print(message, file=sys.stderr)
+            return 2
+        # BLOCK in the gallery is intentional and never used as an exit gate.
+        return 0
 
     if args.command == "packet" and args.packet_command == "check":
         return _run_packet_check(args.markdown, args.format)
