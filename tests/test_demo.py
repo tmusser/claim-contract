@@ -158,7 +158,7 @@ def test_bundled_example_drift_fails_closed(monkeypatch):
     original = gallery._fixture
     def changed(name):
         if name == "ready":
-            return original(name).replace(b"descriptive_summary", b"observational_comparison")
+            return original(name).replace(b"metric_definition_locked: true", b"metric_definition_locked: false")
         return original(name)
     monkeypatch.setattr(gallery, "_fixture", changed)
     with pytest.raises(ValueError, match="drifted"):
