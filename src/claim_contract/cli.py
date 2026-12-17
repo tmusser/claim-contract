@@ -72,6 +72,7 @@ from .receipts import (
     load_evidence_receipts,
 )
 from .review_audit import SCOPE_NOTICE as REVIEW_AUDIT_NOTICE, audit_review
+from .stress import format_stress, stress
 from .trace import build_rule_trace, format_rule_trace_text
 from .validator import validate_contract
 
@@ -138,6 +139,14 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit 1 for REVIEW as well as BLOCK.",
     )
+
+    probe = subparsers.add_parser(
+        "stress", help="Revalidate after removing one evidence field at a time."
+    )
+    probe.add_argument("contract", help="YAML or JSON contract, or - for stdin.")
+    output = probe.add_mutually_exclusive_group()
+    output.add_argument("--format", choices=("text", "json"), default="text")
+    output.add_argument("--json", action="store_const", dest="format", const="json")
 
     trace = subparsers.add_parser(
         "trace",
@@ -1227,6 +1236,20 @@ def main(argv: list[str] | None = None) -> int:
                 args.format,
             )
         raise AssertionError(f"Unhandled receipts command: {args.receipts_command}")
+
+    if args.command == "stress":
+        try:
+            result = stress(load_contract(args.contract))
+        except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+            message = f"Input error: {exc}"
+            if args.format == "json":
+                print(format_json_error(message))
+            else:
+                print(message, file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2, sort_keys=True) if args.format == "json"
+              else format_stress(result))
+        return 0
 
     if args.command == "trace":
         return _run_rule_trace(args.contract, args.format)

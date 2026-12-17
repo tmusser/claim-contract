@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/stress-v1.schema.json",
+  "title": "Single evidence omissions under the declared minimum contract",
+  "type": "object",
+  "required": ["type", "schema_version", "tool", "scientific_validation", "scope_notice", "not_evaluated", "baseline", "cases"],
+  "properties": {
+    "type": {"const": "claim_contract.stress"},
+    "schema_version": {"const": "1.0"},
+    "tool": {"$ref": "report-v1.schema.json#/properties/tool"},
+    "scientific_validation": {"const": false},
+    "scope_notice": {"type": "string", "minLength": 1},
+    "not_evaluated": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "baseline": {"$ref": "report-v1.schema.json"},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["removed", "added_findings", "removed_findings", "report"],
+        "properties": {
+          "removed": {"type": "string", "pattern": "^evidence\\."},
+          "added_findings": {"type": "array", "items": {"type": "string"}},
+          "removed_findings": {"type": "array", "items": {"type": "string"}},
+          "report": {"$ref": "report-v1.schema.json"}
+        }
+      }
+    }
+  }
+}
