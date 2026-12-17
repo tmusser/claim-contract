@@ -59,6 +59,32 @@ claim-contract demo --export ./my-demo-contracts
 This is an onboarding illustration, **not a scientific validity test**.
 See the [demo walkthrough](docs/DEMO.md).
 
+### Which evidence changes the verdict?
+
+```bash
+claim-contract demo --export stress-examples
+claim-contract stress stress-examples/ready.yaml
+claim-contract stress stress-examples/ready.yaml --json
+```
+
+The descriptive example starts at READY under `minimum-v0.1`. Each row below starts over with the original contract.
+
+| Remove | Verdict | New finding |
+| --- | --- | --- |
+| Sample size | BLOCK | CC001 |
+| Metric definition lock | REVIEW | CC101 |
+| Uncertainty | READY | None for this descriptive claim |
+
+`stress` reruns the validator on independent in-memory copies. It keeps the claim, design and profile fixed.
+It tries populated baseline values, uncertainty, sample size, provenance source, multiplicity adjustment and rationale, caveats, and affirmative checks for metric definition, missingness, composition, assignment, identifying assumptions and multiple comparisons.
+It skips absent, null or empty fields and checks that are already false.
+
+The text shows findings added (+) or removed (-) by rule ID and path, even when the verdict stays BLOCK.
+The [stress JSON](schemas/stress-v1.schema.json) includes the full original report and each simulated report bound to its own input.
+An unchanged result only describes the implemented checks. This exercise cannot establish scientific robustness or detect interactions between simultaneous omissions.
+
+Pass `-` for stdin. Inspection exits 0 on success, including REVIEW and BLOCK, and 2 for input errors. Use `validate` for CI gating.
+
 ## What it does
 
 The initial `minimum-v0.1` profile checks a small set of explicit claim/evidence mismatches:
