@@ -85,6 +85,37 @@ An unchanged result only describes the implemented checks. This exercise cannot 
 
 Pass `-` for stdin. Inspection exits 0 on success, including REVIEW and BLOCK, and 2 for input errors. Use `validate` for CI gating.
 
+### Do the dashboard and the deck agree?
+
+Both [example contracts](examples/reconcile/) meet the declared minimum contract. The dashboard reports 27% activation and the deck reports 26%.
+
+```bash
+claim-contract reconcile examples/reconcile
+claim-contract reconcile examples/reconcile --json
+```
+
+```text
+DIFFERENCE  evidence.estimate.value
+  dashboard.yaml  0.27
+  deck.yaml  0.26
+```
+
+Give each contract a top-level string such as `reconciliation_id: q2-activation`.
+Reuse an ID only for reports intended to describe the same result. Run the command on a directory of contracts.
+It reads immediate YAML and JSON files in filename order. Keep generated JSON reports outside that directory.
+An absent ID is an input error. A lone ID is reported as unpaired.
+
+Within each group, reconciliation compares metric name, unit, definition, population, and time window.
+It also compares optional `claim.metric.denominator` text, comparison groups, estimate scale, baseline value and estimate value when declared.
+Declare the denominator explicitly for rates. The tool cannot infer one from prose or sample size.
+Missing required fields, partially declared optional fields and estimates without scales are flagged.
+Text comparisons are exact and numeric comparisons use parsed values without rounding or unit conversion.
+Check scope and scale before interpreting a numeric difference. The tool cannot determine which source is correct.
+
+The [JSON output](schemas/reconciliation-v1.schema.json) retains each complete validation report alongside the group findings.
+Inspection exits 0 on success and 2 on input errors. Add `--fail-on-difference` to exit 1 for any group finding, including missing fields and unpaired contracts.
+Use `validate` separately to gate individual verdicts. Matching declarations can still share the same error.
+
 ## What it does
 
 The initial `minimum-v0.1` profile checks a small set of explicit claim/evidence mismatches:
