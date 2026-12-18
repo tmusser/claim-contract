@@ -72,6 +72,7 @@ from .receipts import (
     load_evidence_receipts,
 )
 from .review_audit import SCOPE_NOTICE as REVIEW_AUDIT_NOTICE, audit_review
+from .reconcile import format_reconciliation, reconcile
 from .stress import format_stress, stress
 from .trace import build_rule_trace, format_rule_trace_text
 from .validator import validate_contract
@@ -139,6 +140,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit 1 for REVIEW as well as BLOCK.",
     )
+
+    compare = subparsers.add_parser(
+        "reconcile", help="Compare contracts that share a reconciliation_id."
+    )
+    compare.add_argument("directory", type=Path)
+    compare.add_argument("--fail-on-difference", action="store_true",
+                         help="Exit 1 for differences, missing fields or unpaired claims.")
+    formats = compare.add_mutually_exclusive_group()
+    formats.add_argument("--format", choices=("text", "json"), default="text")
+    formats.add_argument("--json", action="store_const", dest="format", const="json")
 
     probe = subparsers.add_parser(
         "stress", help="Revalidate after removing one evidence field at a time."
@@ -1236,6 +1247,22 @@ def main(argv: list[str] | None = None) -> int:
                 args.format,
             )
         raise AssertionError(f"Unhandled receipts command: {args.receipts_command}")
+
+    if args.command == "reconcile":
+        try:
+            result = reconcile(args.directory)
+        except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
+            message = f"Input error: {exc}"
+            if args.format == "json":
+                print(format_json_error(message))
+            else:
+                print(message, file=sys.stderr)
+            return 2
+        if args.format == "json":
+            print(json.dumps(result, indent=2, sort_keys=True))
+        else:
+            print(format_reconciliation(result))
+        return int(args.fail_on_difference and any(g["findings"] for g in result["groups"]))
 
     if args.command == "stress":
         try:

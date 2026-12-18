@@ -12,6 +12,8 @@
 
 ### Added
 
+- Added `claim-contract reconcile` to compare repeated claims across files by explicit ID and flag differences even when both contracts are READY.
+
 - Added `claim-contract stress` to inspect how individual evidence omissions change findings and verdicts without editing the input.
 
 - Zero-configuration `claim-contract demo` that runs bundled synthetic READY/REVIEW/BLOCK contracts through the real validator, renders terminal/Markdown/JSON galleries, and optionally exports editable YAML without clobbering user files. Includes wheel-contained resources, result schema, and an isolated installed-wheel CI smoke test.
