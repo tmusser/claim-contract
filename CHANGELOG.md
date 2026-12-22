@@ -12,6 +12,8 @@
 
 ### Added
 
+- Added `claim-contract plan` to turn validation findings into evidence requests and human review tasks with a complete report in JSON.
+
 - Added `claim-contract reconcile` to compare repeated claims across files by explicit ID and flag differences even when both contracts are READY.
 
 - Added `claim-contract stress` to inspect how individual evidence omissions change findings and verdicts without editing the input.

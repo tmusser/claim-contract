@@ -116,6 +116,30 @@ The [JSON output](schemas/reconciliation-v1.schema.json) retains each complete v
 Inspection exits 0 on success and 2 on input errors. Add `--fail-on-difference` to exit 1 for any group finding, including missing fields and unpaired contracts.
 Use `validate` separately to gate individual verdicts. Matching declarations can still share the same error.
 
+### What evidence should I ask for next?
+
+```bash
+claim-contract plan examples/onboarding_conversion/contract.yaml
+claim-contract plan examples/onboarding_conversion/contract.yaml --json
+```
+
+The onboarding example claims an 8% improvement from a redesign. The declared before/after design leaves the minimum contract at BLOCK. The planner turns the validator's findings into four requests.
+
+| Finding | Request |
+| --- | --- |
+| CC301 · BLOCK | Have a qualified reviewer assess the causal wording against the study design. |
+| CC203 · REVIEW | Retrieve the uncertainty method and interval or standard error. |
+| CC204 · REVIEW | Compare segment counts and shares before and after launch. |
+| CC304 · REVIEW | Document alternative explanations and unresolved confounders. |
+
+The planner prints one request per finding, with blockers first. A READY contract returns an empty list.
+Use `-` to read YAML or JSON from stdin. Successful inspection exits 0, even for BLOCK or REVIEW. Input errors exit 2. Use `validate` for verdict-based CI gates.
+
+For agent handoffs, the [plan schema](schemas/evidence-plan-v1.schema.json) embeds the complete validation report.
+Each request points to `validation.findings[finding_index]` using a zero-based index in the original order.
+Use `route` to separate evidence collection from human review. Return source references and leave unavailable evidence unresolved.
+The command never fetches evidence, edits claims or approves a finding. Rerun validation after independent review of any revised contract.
+
 ## What it does
 
 The initial `minimum-v0.1` profile checks a small set of explicit claim/evidence mismatches:
