@@ -72,6 +72,7 @@ from .receipts import (
     load_evidence_receipts,
 )
 from .review_audit import SCOPE_NOTICE as REVIEW_AUDIT_NOTICE, audit_review
+from .plan import build_plan, format_plan
 from .reconcile import format_reconciliation, reconcile
 from .stress import format_stress, stress
 from .trace import build_rule_trace, format_rule_trace_text
@@ -140,6 +141,14 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit 1 for REVIEW as well as BLOCK.",
     )
+
+    planner = subparsers.add_parser(
+        "plan", help="Turn validation findings into evidence and human review requests."
+    )
+    planner.add_argument("contract", help="YAML or JSON contract, or - for stdin.")
+    plan_output = planner.add_mutually_exclusive_group()
+    plan_output.add_argument("--format", choices=("text", "json"), default="text")
+    plan_output.add_argument("--json", action="store_const", dest="format", const="json")
 
     compare = subparsers.add_parser(
         "reconcile", help="Compare contracts that share a reconciliation_id."
@@ -1264,9 +1273,10 @@ def main(argv: list[str] | None = None) -> int:
             print(format_reconciliation(result))
         return int(args.fail_on_difference and any(g["findings"] for g in result["groups"]))
 
-    if args.command == "stress":
+    if args.command in {"plan", "stress"}:
+        build, render = (build_plan, format_plan) if args.command == "plan" else (stress, format_stress)
         try:
-            result = stress(load_contract(args.contract))
+            result = build(load_contract(args.contract))
         except (OSError, ValueError, TypeError, RecursionError, yaml.YAMLError) as exc:
             message = f"Input error: {exc}"
             if args.format == "json":
@@ -1275,7 +1285,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(message, file=sys.stderr)
             return 2
         print(json.dumps(result, indent=2, sort_keys=True) if args.format == "json"
-              else format_stress(result))
+              else render(result))
         return 0
 
     if args.command == "trace":

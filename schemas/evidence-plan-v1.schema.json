@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmusser/claim-contract/blob/main/schemas/evidence-plan-v1.schema.json",
+  "type": "object",
+  "required": ["type", "schema_version", "tool", "scientific_validation", "automatic_adjudication", "scope_notice", "not_evaluated", "validation", "requests"],
+  "properties": {
+    "type": {"const": "claim_contract.evidence_plan"},
+    "schema_version": {"const": "1.0"},
+    "tool": {"$ref": "report-v1.schema.json#/properties/tool"},
+    "scientific_validation": {"const": false},
+    "automatic_adjudication": {"const": false},
+    "scope_notice": {"type": "string", "minLength": 1},
+    "not_evaluated": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "validation": {"$ref": "report-v1.schema.json"},
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_index", "rule_id", "path", "severity", "route", "investigation", "requested_artifact"],
+        "properties": {
+          "finding_index": {"type": "integer", "minimum": 0},
+          "rule_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["BLOCK", "REVIEW"]},
+          "route": {"enum": ["human_review", "evidence_collection"]},
+          "investigation": {"type": "string", "minLength": 1},
+          "requested_artifact": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}
